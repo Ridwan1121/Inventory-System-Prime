@@ -1,5 +1,5 @@
-﻿const CACHE_NAME = 'prime-inventory-v5';
-const urlsToCache = ['/', '/index.html', '/manifest.json'];
+﻿const CACHE_NAME = 'prime-inventory-v6';
+const urlsToCache = ['/manifest.json'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -13,22 +13,16 @@ self.addEventListener('activate', (event) => {
     );
 });
 
+// Network-first: marka hore shabakadda, cache-ka kaliya marka offline la yahay
 self.addEventListener('fetch', (event) => {
-    if (event.request.url.includes('/api/')) return;
+    if (event.request.method !== 'GET' || event.request.url.includes('/api/')) return;
     event.respondWith(
-        caches.match(event.request).then((response) => {
-            if (response) return response;
-            return fetch(event.request).then((res) => {
-                if (!res || res.status !== 200 || res.type !== 'basic') return res;
+        fetch(event.request).then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
                 const clone = res.clone();
                 caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-                return res;
-            });
-        })
+            }
+            return res;
+        }).catch(() => caches.match(event.request))
     );
 });
-
-
-
-
-

@@ -21,3 +21,5 @@ add-*.ps1
 node_modules/
 server/database.sqlite
 server/logs/
+full-audit-report.txt
+server/logs/*.log

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="so" id="htmlRoot">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Control Center - Prime Inventory System</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“Š</text></svg>" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -507,13 +507,13 @@
         <div class="topbar-right">
             <div class="lang-switcher">
                 <button class="lang-btn" onclick="toggleLangDropdown()">
-                    <span id="currentLang">🇸🇴 Soomaali</span>
+                    <span id="currentLang">ðŸ‡¸ðŸ‡´ Soomaali</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="lang-dropdown" id="langDropdown">
-                    <button onclick="switchLanguage('en')">🇬🇧 English</button>
-                    <button onclick="switchLanguage('so')">🇸🇴 Soomaali</button>
-                    <button onclick="switchLanguage('ar')">🇸🇦 العربية</button>
+                    <button onclick="switchLanguage('en')">ðŸ‡¬ðŸ‡§ English</button>
+                    <button onclick="switchLanguage('so')">ðŸ‡¸ðŸ‡´ Soomaali</button>
+                    <button onclick="switchLanguage('ar')">ðŸ‡¸ðŸ‡¦ Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</button>
                 </div>
             </div>
             <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
@@ -552,7 +552,7 @@
         <!-- Dashboard Section -->
         <div class="content-section active" id="section-dashboard">
             <div class="page-header">
-                <h1>Welcome Back, <span>Ridwan</span>! 👋</h1>
+                <h1>Welcome Back, <span>Ridwan</span>! ðŸ‘‹</h1>
                 <p data-i18n="dashboard.welcomeSub">Here's what's happening with your business today.</p>
             </div>
 
@@ -788,8 +788,8 @@
         }
 
         function switchLanguage(lang) {
-            const flags = { en: '🇬🇧', so: '🇸🇴', ar: '🇸🇦' };
-            const names = { en: 'English', so: 'Soomaali', ar: 'العربية' };
+            const flags = { en: 'ðŸ‡¬ðŸ‡§', so: 'ðŸ‡¸ðŸ‡´', ar: 'ðŸ‡¸ðŸ‡¦' };
+            const names = { en: 'English', so: 'Soomaali', ar: 'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©' };
             document.getElementById('currentLang').textContent = `${flags[lang]} ${names[lang]}`;
             localStorage.setItem('language', lang);
             document.getElementById('langDropdown').classList.remove('open');
@@ -913,7 +913,7 @@
             }
         });
 
-        console.log('✅ Premium Dashboard loaded!');
+        console.log('âœ… Premium Dashboard loaded!');
     </script>
 <script>
 /* PRIME-HUB-ROUTER: hal link, dhammaan bogagga */
@@ -930,7 +930,7 @@
   document.head.appendChild(st);
 
   // Ku dar bogagga aan sidebar-ka ku jirin
-  [['home','fa-home','Home'],['about','fa-info-circle','About'],['contact','fa-envelope','Contact'],
+  [['home','fa-home','Overview'],['about','fa-info-circle','About'],['contact','fa-envelope','Contact'],
    ['login','fa-sign-in-alt','Login'],['signup','fa-user-plus','Signup'],['owner','fa-crown','Owner']]
   .forEach(function (x) {
     var a = document.createElement('a');
@@ -942,7 +942,7 @@
   // Quick Links: ku dar Home, About, Contact
   var grid = document.querySelector('.links-grid');
   if (grid) {
-    [['home','Home','Main page','fa-home'],['about','About','Company','fa-info-circle'],['contact','Contact','Get in touch','fa-envelope']]
+    [['home','Overview','Main page','fa-home'],['about','About','Company','fa-info-circle'],['contact','Contact','Get in touch','fa-envelope']]
     .forEach(function (x) {
       var a = document.createElement('a'); a.className = 'link-card'; a.setAttribute('href', '/' + x[0]);
       a.innerHTML = '<div class="link-icon" style="background:rgba(37,99,235,0.1);color:#2563eb;"><i class="fas ' + x[3] + '"></i></div>' +
@@ -1323,3 +1323,4 @@
 </script>
 </body>
 </html>
+

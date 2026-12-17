@@ -1,51 +1,159 @@
 ﻿<!DOCTYPE html>
 <html lang="so">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inventory System Prime</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center}
-        .container{max-width:600px;text-align:center;padding:40px 20px}
-        .logo{width:80px;height:80px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:20px;display:flex;align-items:center;justify-content:center;color:white;font-size:2.5rem;margin:0 auto 24px;box-shadow:0 10px 30px rgba(37,99,235,0.4)}
-        h1{font-size:2.5rem;font-weight:900;margin-bottom:8px}
-        h1 span{background:linear-gradient(135deg,#2563eb,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-        p{color:#64748b;font-size:1.1rem;margin-bottom:32px}
-        .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:500px;margin:0 auto}
-        .link{display:flex;align-items:center;gap:12px;padding:16px 20px;background:white;border:2px solid #e2e8f0;border-radius:14px;text-decoration:none;color:#0f172a;transition:all 0.3s}
-        .link:hover{border-color:#2563eb;transform:translateY(-4px);box-shadow:0 10px 30px rgba(37,99,235,0.15)}
-        .link i{font-size:1.5rem;color:#2563eb;width:30px}
-        .link div{display:flex;flex-direction:column;text-align:left}
-        .link strong{font-size:1rem;font-weight:700}
-        .link small{font-size:0.75rem;color:#64748b}
-        .footer{margin-top:40px;font-size:0.85rem;color:#94a3b8}
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prime Inventory System — Management &amp; Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="client/css/navy-gold-home.css" />
 </head>
 <body>
-    <div class="container">
-        <div class="logo"><i class="fas fa-chart-line"></i></div>
-        <h1>Prime <span>Inventory</span></h1>
-        <p>AI-Powered Enterprise Inventory Management System</p>
-        <div class="links">
-            <a href="/home" class="link"><i class="fas fa-home"></i><div><strong>Overview</strong><small>Bogga Hore</small></div></a>
-            <a href="/dashboard" class="link"><i class="fas fa-th-large"></i><div><strong>Dashboard</strong><small>Dashboard-ka</small></div></a>
-            <a href="/login" class="link"><i class="fas fa-sign-in-alt"></i><div><strong>Login</strong><small>Soo Gal</small></div></a>
-            <a href="/signup" class="link"><i class="fas fa-user-plus"></i><div><strong>Signup</strong><small>Diiwaangeli</small></div></a>
-            <a href="/owner" class="link"><i class="fas fa-crown"></i><div><strong>Owner Panel</strong><small>Mulkiilaha</small></div></a>
-            <a href="/pricing" class="link"><i class="fas fa-tags"></i><div><strong>Pricing</strong><small>Qiimaha</small></div></a>
-            <a href="/payment" class="link"><i class="fas fa-credit-card"></i><div><strong>Payment</strong><small>Lacag-bixinta</small></div></a>
-            <a href="/about" class="link"><i class="fas fa-info-circle"></i><div><strong>About</strong><small>Nagu Saabsan</small></div></a>
-            <a href="/contact" class="link"><i class="fas fa-envelope"></i><div><strong>Contact</strong><small>Xiriir</small></div></a>
-        </div>
-        <div class="footer">
-            <p>&copy; 2026 Inventory System Prime. All rights reserved.</p>
-            <p style="margin-top:8px;">📞 +252 63 400 8040 | ✉️ akiidonly12@gmail.com</p>
-        </div>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Prime Inventory System &middot; Hargeisa</span>
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn active" data-lang="so">SO</button>
+        <button class="lang-btn" data-lang="ar">&#1593;&#1585;&#1576;&#1610;</button>
+      </div>
     </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">PI</div>
+        <div>
+          <div class="brand-title">Prime Inventory</div>
+          <div class="brand-sub">Management &amp; Control System</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Overview</a>
+        <a href="dashboard.html" class="nav-link">Control Center</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="payment.html" class="nav-link">Payment</a>
+        <a href="owner.html" class="nav-link">Admin</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">Prime Inventory System</div>
+          <h1>Maamul ganacsigaaga &amp; bakhaarkaaga hal meel</h1>
+          <p>Ku maamul alaabta, iibka, qaansheegyada (invoices), macaamiisha, iyo warbixinnada waqtiga-dhabta ah nidaam ammaan ah oo casri ah.</p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn-gold">Fur Control Center &rarr;</a>
+            <a href="signup.html" class="btn-outline-light">Bilow Hadda</a>
+          </div>
+        </div>
+
+        <aside class="glass-panel" aria-label="Quick Services">
+          <div class="glass-head">
+            <span class="pulse-dot"></span>
+            <h2>Quick Services</h2>
+          </div>
+          <div class="quick-list">
+            <a href="dashboard.html" class="quick-item">
+              <div>
+                <strong>Control Center</strong>
+                <small>Guudmarka iibka, stock-ga &amp; amarada</small>
+              </div>
+              <span class="quick-cta">Open</span>
+            </a>
+            <a href="payment.html" class="quick-item">
+              <div>
+                <strong>Payments &amp; Invoices</strong>
+                <small>Hubi biilasha &amp; lacag-bixinta</small>
+              </div>
+              <span class="quick-cta">Pay</span>
+            </a>
+            <a href="pricing.html" class="quick-item">
+              <div>
+                <strong>Plans &amp; Pricing</strong>
+                <small>Eeg xirmooyinka shirkaddaada</small>
+              </div>
+              <span class="quick-cta">View</span>
+            </a>
+            <a href="contact.html" class="quick-item">
+              <div>
+                <strong>Contact Support</strong>
+                <small>La xiriir kooxda taageerada</small>
+              </div>
+              <span class="quick-cta">Help</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="container">
+        <div class="section-bar"></div>
+        <div class="section-head">
+          <div>
+            <h2>Adeegyada Nidaamka</h2>
+            <p>Dooro qaybta aad rabto inaad si degdeg ah u maamusho.</p>
+          </div>
+          <a href="dashboard.html" class="nav-link" style="color:#0f172a;font-weight:700;">View all &rarr;</a>
+        </div>
+
+        <div class="services-grid">
+          <a href="dashboard.html" class="service-card featured">
+            <div class="service-top">
+              <span class="service-num">01</span>
+            </div>
+            <h3>Stock &amp; Warehouse</h3>
+            <p>La soco alaabta taal, digniinaha alaabta dhammaanaysa, iyo dhaqdhaqaaqa bakhaarka.</p>
+            <span class="service-more">Learn more &nearr;</span>
+          </a>
+
+          <a href="payment.html" class="service-card">
+            <div class="service-top">
+              <span class="service-num">02</span>
+            </div>
+            <h3>Invoicing &amp; GST</h3>
+            <p>Diyaari qaansheegyo degdeg ah, xisaabi canshuurta, oo hubi lacag-bixinnada.</p>
+            <span class="service-more">Learn more &nearr;</span>
+          </a>
+
+          <a href="owner.html" class="service-card">
+            <div class="service-top">
+              <span class="service-num">03</span>
+            </div>
+            <h3>Admin &amp; Reports</h3>
+            <p>Maamul isticmaalayaasha, rukhsadaha, iyo warbixinnada maaliyadeed ee ganacsiga.</p>
+            <span class="service-more">Learn more &nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Prime Inventory System. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const lang = btn.getAttribute("data-lang");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      });
+    });
+  </script>
 </body>
 </html>
-

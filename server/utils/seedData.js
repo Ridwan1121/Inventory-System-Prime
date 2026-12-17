@@ -1,11 +1,11 @@
-﻿// ============================================================
+// ============================================================
 // SEED DATA - Inventory System Prime
 // ============================================================
 const seedData = {
     admin: {
         name: "System Owner",
         email: "akiidonly12@gmail.com",
-        password: "Akiid12345",
+        password: process.env.OWNER_PASSWORD,
         phone: "+252634008040",
         country: "Somaliland"
     },

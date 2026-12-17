@@ -9,3 +9,15 @@ Thumbs.db
 .vscode/
 .idea/
 server/backups/
+
+_old/
+*.bak
+*.bak-*
+audit.txt
+diagnose.txt
+classes.txt
+add-*.ps1
+.env
+node_modules/
+server/database.sqlite
+server/logs/

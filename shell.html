@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Inventory System</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f172a; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Prime Inventory"></iframe>
+<script>
+  // Magaca hash  ->  fayl jira (waad beddeli kartaa midigta)
+  const PAGES = {
+    "home": "/home.html",
+    "control-center": "/dashboard.html",
+    "login": "/login.html",
+    "signup": "/signup.html",
+    "pricing": "/pricing.html",
+    "payment": "/payment.html",
+    "owner": "/owner.html",
+    "about": "/about.html",
+    "contact": "/contact.html"
+  };
+  // Dhinaca dambe: pathname -> hash (waxaa ku jira /login, /dashboard iwm)
+  const REVERSE = {
+    "/dashboard.html": "control-center", "/dashboard": "control-center",
+    "/login": "login", "/signup": "signup", "/pricing": "pricing",
+    "/payment": "payment", "/owner": "owner", "/home": "home"
+  };
+  for (const [name, path] of Object.entries(PAGES)) REVERSE[path] = name;
+
+  const frame = document.getElementById("app");
+  let current = null;
+
+  function routeFromHash() {
+    const name = (location.hash || "#home").slice(1);
+    return PAGES[name] ? name : "home";
+  }
+
+  function go() {
+    const name = routeFromHash();
+    if (name === current) return;
+    current = name;
+    frame.src = PAGES[name];
+  }
+
+  // Marka bogga gudaha iframe-ka is-beddelo, hash-ka sare la mid ka dhig
+  frame.addEventListener("load", () => {
+    try {
+      const name = REVERSE[frame.contentWindow.location.pathname];
+      if (name && name !== current) {
+        current = name;
+        history.replaceState(null, "", "#" + name);
+      }
+      document.title = frame.contentDocument.title || "Prime Inventory System";
+    } catch (e) { /* bog ka baxsan domain-ka */ }
+  });
+
+  window.addEventListener("hashchange", go);
+  go();
+</script>
+</body>
+</html>

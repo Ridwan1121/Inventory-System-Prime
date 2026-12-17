@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // INVENTORY SYSTEM PRIME - MAIN SERVER
 // ============================================================
 const express = require('express');
@@ -24,6 +24,10 @@ const { apiLimiter, loginLimiter } = require('./middleware/rateLimit');
 app.use('/api/', apiLimiter);
 app.use('/api/tenant/login', loginLimiter);
 
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', req.headers['sec-fetch-dest'] === 'iframe' ? 'home.html' : 'shell.html')));
+// PRIME-HUB-ROUTES: hal link
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', 'dashboard.html')));
+['dashboard','login','signup','payment','pricing','owner','home','about','contact'].forEach(p => app.get('/' + p, (req, res) => { if (req.headers['sec-fetch-dest'] === 'iframe') return res.sendFile(path.join(__dirname, '..', p + '.html')); res.redirect('/#' + (p === 'dashboard' ? 'control-center' : p)); }));
 app.use(express.static(path.join(__dirname, '..')));
 app.use(express.static(path.join(__dirname, '..', 'client')));
 

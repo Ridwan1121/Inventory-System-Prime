@@ -7,21 +7,25 @@ const { formatPhoneInternational, validateEmail } = require('../utils/helpers');
 
 router.post('/signup', async (req, res) => {
     const { name, business_name, email, phone, phone_country, password, language, address, city, country, tax_id } = req.body;
-    if (!name || !business_name || !email || !phone || !password) return res.status(400).json({ error: 'Fadlan buuxi dhammaan meelaha!' });
-    if (password.length < 6) return res.status(400).json({ error: 'Password-ka waa inuu ka badan yahay 6 xaraf!' });
-    if (!validateEmail(email)) return res.status(400).json({ error: 'Email-ka sax ma aha!' });
-    const phoneIntl = formatPhoneInternational(phone, phone_country || '252');
+    const trimmedName = String(name || '').trim();
+    const trimmedBusiness = String(business_name || '').trim();
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const normalizedPhone = String(phone || '').trim();
+    if (!trimmedName || !trimmedBusiness || !normalizedEmail || !normalizedPhone || !password) return res.status(400).json({ error: 'Fadlan buuxi dhammaan meelaha!' });
+    if (typeof password !== 'string' || password.length < 6) return res.status(400).json({ error: 'Password-ka waa inuu ka badan yahay 6 xaraf!' });
+    if (!validateEmail(normalizedEmail)) return res.status(400).json({ error: 'Email-ka sax ma aha!' });
+    const phoneIntl = formatPhoneInternational(normalizedPhone, phone_country || '252');
     const lang = language || 'so';
-    db.get('SELECT * FROM tenants WHERE email = ?', [email.toLowerCase()], async (err, tenant) => {
+    db.get('SELECT * FROM tenants WHERE email = ?', [normalizedEmail], async (err, tenant) => {
         if (tenant) return res.status(400).json({ error: 'Email-kan hore ayaa loo isticmaalay!' });
         const hash = await bcrypt.hash(password, 10);
-        const subdomain = business_name.toLowerCase().replace(/[^a-z0-9]/g, '-').substring(0, 30);
+        const subdomain = trimmedBusiness.toLowerCase().replace(/[^a-z0-9]/g, '-').substring(0, 30);
         db.run(`INSERT INTO tenants (name, business_name, email, phone, phone_country, phone_international, password, language, address, city, country, tax_id, subdomain, plan) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'free')`,
-            [name, business_name, email.toLowerCase(), phone, phone_country || '252', phoneIntl, hash, lang, address || '', city || '', country || '', tax_id || '', subdomain],
+            [trimmedName, trimmedBusiness, normalizedEmail, normalizedPhone, phone_country || '252', phoneIntl, hash, lang, address || '', city || '', country || '', tax_id || '', subdomain],
             function(err) {
                 if (err) return res.status(500).json({ error: err.message });
-                const token = jwt.sign({ id: this.lastID, email, name, business_name, userType: 'tenant', language: lang }, process.env.JWT_SECRET, { expiresIn: '7d' });
-                res.status(201).json({ message: '✅ Account waa la sameeyay!', token, tenant: { id: this.lastID, name, business_name, email, phone: phoneIntl, subdomain, plan: 'free', language: lang } });
+                const token = jwt.sign({ id: this.lastID, email: normalizedEmail, name: trimmedName, business_name: trimmedBusiness, userType: 'tenant', language: lang }, process.env.JWT_SECRET, { expiresIn: '7d' });
+                res.status(201).json({ message: '✅ Account waa la sameeyay!', token, tenant: { id: this.lastID, name: trimmedName, business_name: trimmedBusiness, email: normalizedEmail, phone: phoneIntl, subdomain, plan: 'free', language: lang } });
             });
     });
 });

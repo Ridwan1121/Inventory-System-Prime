@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="so" id="htmlRoot">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard - Prime Inventory System</title>
+    <title>Control Center - Prime Inventory System</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -496,7 +496,7 @@
     <!-- Topbar -->
     <header class="topbar">
         <div class="topbar-left">
-            <a href="/" class="logo">
+            <a href="/shell.html#home" target="_top" class="logo">
                 <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
                 <div class="logo-text">
                     <span>Prime Inventory</span>
@@ -532,7 +532,7 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <nav class="sidebar-nav">
-            <a class="nav-item active" onclick="showSection('dashboard')"><i class="fas fa-th-large"></i><span data-i18n="nav.dashboard">Dashboard</span></a>
+            <a class="nav-item active" onclick="showSection('dashboard')"><i class="fas fa-th-large"></i><span data-i18n="nav.dashboard">Control Center</span></a>
             <a class="nav-item" onclick="showSection('invoicing')"><i class="fas fa-file-invoice-dollar"></i><span data-i18n="nav.invoicing">Invoicing & GST</span></a>
             <a class="nav-item" onclick="showSection('stock')"><i class="fas fa-boxes"></i><span data-i18n="nav.stock">Stock Management</span></a>
             <a class="nav-item" onclick="showSection('ai')"><i class="fas fa-robot"></i><span data-i18n="nav.ai">AI Assistant</span><span class="nav-badge">NEW</span></a>
@@ -620,32 +620,32 @@
             <div class="quick-links">
                 <h3><i class="fas fa-link"></i> Quick Links</h3>
                 <div class="links-grid">
-                    <a href="/dashboard" class="link-card">
+                    <a href="/shell.html#control-center" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(37,99,235,0.1);color:#2563eb;"><i class="fas fa-th-large"></i></div>
-                        <div class="link-info"><strong>Dashboard</strong><small>Overview</small></div>
+                        <div class="link-info"><strong>Control Center</strong><small>Overview</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
                     </a>
-                    <a href="/login" class="link-card">
+                    <a href="/shell.html#login" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-sign-in-alt"></i></div>
                         <div class="link-info"><strong>Login</strong><small>Sign in</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
                     </a>
-                    <a href="/signup" class="link-card">
+                    <a href="/shell.html#signup" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-user-plus"></i></div>
                         <div class="link-info"><strong>Signup</strong><small>Create account</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
                     </a>
-                    <a href="/payment" class="link-card">
+                    <a href="/shell.html#payment" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6;"><i class="fas fa-credit-card"></i></div>
                         <div class="link-info"><strong>Payment</strong><small>Billing</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
                     </a>
-                    <a href="/owner" class="link-card">
+                    <a href="/shell.html#owner" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(236,72,153,0.1);color:#ec4899;"><i class="fas fa-crown"></i></div>
                         <div class="link-info"><strong>Owner</strong><small>Admin panel</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
                     </a>
-                    <a href="/pricing" class="link-card">
+                    <a href="/shell.html#pricing" target="_top" class="link-card">
                         <div class="link-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4;"><i class="fas fa-tags"></i></div>
                         <div class="link-info"><strong>Pricing</strong><small>Plans</small></div>
                         <i class="fas fa-arrow-right link-arrow"></i>
@@ -672,7 +672,94 @@
                 </div>
             </div>
         </div>
-    </main>
+    <!-- PRIME-HUB-SECTIONS -->
+<style>
+.pm-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+.pm-card h3{font-size:1.05rem;font-weight:700;margin-bottom:14px}
+.pm-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.pm-row input,.pm-row select,.pm-row textarea{flex:1;min-width:140px;padding:10px 12px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:10px;color:var(--text-primary);font-family:inherit;font-size:.85rem;outline:none}
+.pm-row input:focus,.pm-row select:focus{border-color:var(--primary)}
+.pm-btn{padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
+.pm-btn.alt{background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border)}
+.pm-btn.sm{padding:4px 10px;font-size:.75rem}
+.pm-btn.del{background:var(--danger)}
+.pm-table-wrap{overflow-x:auto}
+.pm-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.pm-table th{text-align:left;padding:10px;color:var(--text-secondary);font-weight:600;border-bottom:1px solid var(--border)}
+.pm-table td{padding:10px;border-bottom:1px solid var(--border)}
+.pm-low{color:var(--danger);font-weight:700}
+.pm-ok{color:var(--success);font-weight:700}
+.pm-empty{color:var(--text-secondary);padding:14px;text-align:center}
+.pm-chat{height:340px;overflow-y:auto;background:var(--bg-tertiary);border-radius:12px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.pm-msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:.88rem;white-space:pre-wrap}
+.pm-msg.me{align-self:flex-end;background:var(--primary);color:#fff}
+.pm-msg.bot{align-self:flex-start;background:var(--bg-secondary);border:1px solid var(--border)}
+</style>
+
+<div class="content-section" id="section-invoicing">
+  <div class="page-header"><h1>Invoicing &amp; GST</h1><p>Samee invoices, xisaabi GST-ga, raac lacag-bixinta.</p></div>
+  <div class="pm-card"><h3>Invoice cusub</h3>
+    <div class="pm-row"><input id="iCus" list="cusList" placeholder="Macmiilka"><datalist id="cusList"></datalist><input id="iItem" placeholder="Alaabta (magaca stock-ga)"></div>
+    <div class="pm-row"><input id="iQty" type="number" min="1" value="1" placeholder="Tirada"><input id="iPrice" type="number" min="0" step="0.01" placeholder="Qiimaha"><input id="iGst" type="number" min="0" step="0.1" value="5" placeholder="GST %"><button class="pm-btn" id="iAdd">Ku dar Invoice</button></div>
+  </div>
+  <div class="pm-card"><h3>Invoices</h3><div class="pm-table-wrap"><table class="pm-table"><thead><tr><th>#</th><th>Macmiil</th><th>Alaab</th><th>Tiro</th><th>GST</th><th>Wadarta</th><th>Xaalad</th><th></th></tr></thead><tbody id="iBody"></tbody></table></div></div>
+</div>
+
+<div class="content-section" id="section-stock">
+  <div class="page-header"><h1>Stock Management</h1><p>Maamul alaabta, tirada iyo digniinta stock-yar.</p></div>
+  <div class="pm-card"><h3>Alaab cusub</h3>
+    <div class="pm-row"><input id="sName" placeholder="Magaca"><input id="sSku" placeholder="SKU"><input id="sCat" placeholder="Category"></div>
+    <div class="pm-row"><input id="sQty" type="number" min="0" placeholder="Tirada"><input id="sPrice" type="number" min="0" step="0.01" placeholder="Qiimaha"><input id="sMin" type="number" min="0" value="5" placeholder="Xadka ugu yar"><button class="pm-btn" id="sAdd">Ku dar</button></div>
+  </div>
+  <div class="pm-card"><h3>Alaabta</h3><div class="pm-row"><input id="sSearch" placeholder="Raadi magac / SKU / category..."></div>
+    <div class="pm-table-wrap"><table class="pm-table"><thead><tr><th>Magac</th><th>SKU</th><th>Category</th><th>Tiro</th><th>Qiime</th><th>Xaalad</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div></div>
+</div>
+
+<div class="content-section" id="section-ai">
+  <div class="page-header"><h1>AI Assistant</h1><p>Weydii stock-ga, iibka ama xisaabaadka.</p></div>
+  <div class="pm-card"><div class="pm-chat" id="aiChat"><div class="pm-msg bot">Salaan! Waxaad i weydiin kartaa: "stock-yar", "wadarta stock-ga", "dakhliga", "immisa macmiil".</div></div>
+    <div class="pm-row"><input id="aiInput" placeholder="Qor su'aashaada..."><button class="pm-btn" id="aiSend">Dir</button></div></div>
+</div>
+
+<div class="content-section" id="section-migration">
+  <div class="page-header"><h1>Data Migration</h1><p>Soo rar alaabta CSV (name,sku,category,qty,price,min).</p></div>
+  <div class="pm-card"><div class="pm-row"><input id="mFile" type="file" accept=".csv"><button class="pm-btn alt" id="mTpl">Soo deji template</button><button class="pm-btn" id="mImport" disabled>Soo geli (Import)</button></div>
+    <div id="mInfo" class="pm-empty">Fayl lama dooran.</div>
+    <div class="pm-table-wrap"><table class="pm-table"><tbody id="mBody"></tbody></table></div></div>
+</div>
+
+<div class="content-section" id="section-reports">
+  <div class="page-header"><h1>Reports</h1><p>Warbixin kooban oo ka timaadda xogta nidaamka.</p></div>
+  <div class="kpi-grid" id="rKpis"></div>
+  <div class="pm-card"><h3>Soo deji (CSV)</h3><div class="pm-row"><button class="pm-btn alt" id="rStock">Stock CSV</button><button class="pm-btn alt" id="rInv">Invoices CSV</button><button class="pm-btn alt" id="rCus">Customers CSV</button></div></div>
+</div>
+
+<div class="content-section" id="section-customers">
+  <div class="page-header"><h1>Customers</h1><p>Liiska macmiisha.</p></div>
+  <div class="pm-card"><h3>Macmiil cusub</h3><div class="pm-row"><input id="cName" placeholder="Magaca"><input id="cPhone" placeholder="Telefoon"><input id="cEmail" placeholder="Email"><button class="pm-btn" id="cAdd">Ku dar</button></div></div>
+  <div class="pm-card"><div class="pm-table-wrap"><table class="pm-table"><thead><tr><th>Magac</th><th>Telefoon</th><th>Email</th><th>Invoices</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+</div>
+
+<div class="content-section" id="section-accounting">
+  <div class="page-header"><h1>Accounting</h1><p>Dakhli (invoices la bixiyay), kharash iyo faa'iido.</p></div>
+  <div class="kpi-grid" id="aKpis"></div>
+  <div class="pm-card"><h3>Kharash cusub</h3><div class="pm-row"><input id="eDesc" placeholder="Sharaxaad"><input id="eAmt" type="number" min="0" step="0.01" placeholder="Qaddar"><button class="pm-btn" id="eAdd">Ku dar</button></div>
+    <div class="pm-table-wrap"><table class="pm-table"><thead><tr><th>Taariikh</th><th>Sharaxaad</th><th>Qaddar</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div></div>
+</div>
+
+<div class="content-section" id="section-company">
+  <div class="page-header"><h1>Company</h1><p>Macluumaadka shirkadda (wuxuu ka muuqdaa invoices-ka).</p></div>
+  <div class="pm-card"><div class="pm-row"><input id="coName" placeholder="Magaca shirkadda"><input id="coTax" placeholder="Tax / GST ID"></div>
+    <div class="pm-row"><input id="coPhone" placeholder="Telefoon"><input id="coEmail" placeholder="Email"></div>
+    <div class="pm-row"><input id="coAddr" placeholder="Cinwaan"><button class="pm-btn" id="coSave">Kaydi</button></div><div id="coMsg" class="pm-ok"></div></div>
+</div>
+
+<div class="content-section" id="section-individual">
+  <div class="page-header"><h1>Individual</h1><p>Akoonka gaarka ah.</p></div>
+  <div class="pm-card"><div class="pm-row"><input id="meName" placeholder="Magacaaga"><input id="mePhone" placeholder="Telefoon"></div>
+    <div class="pm-row"><input id="meEmail" placeholder="Email"><input id="meCity" placeholder="Magaalo"><button class="pm-btn" id="meSave">Kaydi</button></div><div id="meMsg" class="pm-ok"></div></div>
+</div>
+</main>
 
     <script>
         // ============================================
@@ -724,6 +811,7 @@
         // SECTION NAVIGATION
         // ============================================
         function showSection(section) {
+            if (section === 'pricing' || section === 'payment') { window.top.location.hash = '#' + section; return; }
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             const target = document.getElementById('section-' + section);
             if (target) target.classList.add('active');
@@ -827,5 +915,411 @@
 
         console.log('✅ Premium Dashboard loaded!');
     </script>
+<script>
+/* PRIME-HUB-ROUTER: hal link, dhammaan bogagga */
+(function () {
+  var PAGES = { home:'/home.html', about:'/about.html', contact:'/contact.html', login:'/login.html',
+                signup:'/signup.html', pricing:'/pricing.html', payment:'/payment.html', owner:'/owner.html' };
+  var main = document.querySelector('.main-content');
+  var nav  = document.querySelector('.sidebar-nav');
+  if (!main || !nav) return;
+
+  var st = document.createElement('style');
+  st.textContent = '.content-section{display:none}.content-section.active{display:block}' +
+    '.page-frame{width:100%;height:calc(100vh - 140px);border:1px solid var(--border);border-radius:14px;background:#fff}';
+  document.head.appendChild(st);
+
+  // Ku dar bogagga aan sidebar-ka ku jirin
+  [['home','fa-home','Home'],['about','fa-info-circle','About'],['contact','fa-envelope','Contact'],
+   ['login','fa-sign-in-alt','Login'],['signup','fa-user-plus','Signup'],['owner','fa-crown','Owner']]
+  .forEach(function (x) {
+    var a = document.createElement('a');
+    a.className = 'nav-item'; a.dataset.page = x[0];
+    a.innerHTML = '<i class="fas ' + x[1] + '"></i><span>' + x[2] + '</span>';
+    nav.appendChild(a);
+  });
+
+  // Quick Links: ku dar Home, About, Contact
+  var grid = document.querySelector('.links-grid');
+  if (grid) {
+    [['home','Home','Main page','fa-home'],['about','About','Company','fa-info-circle'],['contact','Contact','Get in touch','fa-envelope']]
+    .forEach(function (x) {
+      var a = document.createElement('a'); a.className = 'link-card'; a.setAttribute('href', '/' + x[0]);
+      a.innerHTML = '<div class="link-icon" style="background:rgba(37,99,235,0.1);color:#2563eb;"><i class="fas ' + x[3] + '"></i></div>' +
+        '<div class="link-info"><strong>' + x[1] + '</strong><small>' + x[2] + '</small></div><i class="fas fa-arrow-right link-arrow"></i>';
+      grid.appendChild(a);
+    });
+  }
+
+  // Sidebar items -> hash
+  nav.querySelectorAll('.nav-item').forEach(function (a) {
+    if (!a.dataset.page) {
+      var m = (a.getAttribute('onclick') || '').match(/showSection\('([^']+)'\)/);
+      if (m) a.dataset.page = m[1];
+    }
+    a.removeAttribute('onclick');
+    a.addEventListener('click', function () { location.hash = '#' + a.dataset.page; });
+  });
+
+  // Quick Links -> hash
+  document.querySelectorAll('.link-card').forEach(function (a) {
+    var p = (a.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '');
+    a.setAttribute('href', '#' + (p || 'dashboard'));
+  });
+
+  function show(name) {
+    name = name || 'dashboard';
+    document.querySelectorAll('.content-section').forEach(function (s) { s.classList.remove('active'); });
+    var sec = document.getElementById('section-' + name);
+    if (!sec) {
+      sec = document.createElement('div'); sec.className = 'content-section'; sec.id = 'section-' + name;
+      if (PAGES[name]) {
+        var f = document.createElement('iframe'); f.className = 'page-frame'; f.src = PAGES[name];
+        f.addEventListener('load', function () {
+          try {
+            if (/dashboard/.test(f.contentWindow.location.pathname)) { sec.remove(); location.hash = '#dashboard'; }
+          } catch (e) {}
+        });
+        sec.appendChild(f);
+      } else {
+        sec.innerHTML = '<div class="page-header"><h1>' + name + '</h1><p>Qaybtan weli lama dhisin.</p></div>';
+      }
+      main.appendChild(sec);
+    }
+    sec.classList.add('active');
+    nav.querySelectorAll('.nav-item').forEach(function (a) { a.classList.toggle('active', a.dataset.page === name); });
+    window.scrollTo(0, 0);
+  }
+
+  window.showSection = function (n) { location.hash = '#' + n; };
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+<script>
+/* PRIME-HUB-SECTIONS-JS */
+(function () {
+  var K = {prod:'prime_products', inv:'prime_invoices', cus:'prime_customers', exp:'prime_expenses', co:'prime_company', me:'prime_individual'};
+  var AI_ENDPOINT = '/api/ai/chat'; // beddel haddii route-ka ai.js yahay mid kale
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); if (window.PrimeSync) window.PrimeSync.push(k, v); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function g(id) { return document.getElementById(id); }
+  function val(id) { return g(id).value.trim(); }
+  function num(id) { return parseFloat(g(id).value) || 0; }
+  function money(n) { return '$' + (Number(n) || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function on(id, fn) { var e = g(id); if (e) e.addEventListener('click', fn); }
+  function csv(rows) { return rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n'); }
+  function download(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'text/csv'})); a.download = name; a.click(); }
+  function kpi(cls, icon, v, l) { return '<div class="kpi-card ' + cls + '"><div class="kpi-header"><div class="kpi-icon"><i class="fas ' + icon + '"></i></div></div><div class="kpi-value">' + v + '</div><div class="kpi-label">' + l + '</div></div>'; }
+
+  var prods = load(K.prod, []), invs = load(K.inv, []), cuss = load(K.cus, []), exps = load(K.exp, []);
+
+  function invTotal(i) { return i.qty * i.price * (1 + i.gst / 100); }
+
+  /* ---------- STOCK ---------- */
+  function renderStock() {
+    var q = (g('sSearch').value || '').toLowerCase();
+    var rows = prods.map(function (p, i) { return {p:p, i:i}; }).filter(function (x) { return (x.p.name + x.p.sku + x.p.cat).toLowerCase().indexOf(q) > -1; });
+    g('sBody').innerHTML = rows.length ? rows.map(function (x) {
+      var p = x.p, low = p.qty <= p.min;
+      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.sku) + '</td><td>' + esc(p.cat) + '</td><td>' + p.qty + '</td><td>' + money(p.price) + '</td><td class="' + (low ? 'pm-low' : 'pm-ok') + '">' + (low ? 'Stock yar' : 'Wanaagsan') + '</td><td>' +
+        '<button class="pm-btn sm alt" data-s="+" data-i="' + x.i + '">+1</button> <button class="pm-btn sm alt" data-s="-" data-i="' + x.i + '">-1</button> <button class="pm-btn sm del" data-s="x" data-i="' + x.i + '">Tirtir</button></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="pm-empty">Alaab ma jirto.</td></tr>';
+  }
+  on('sAdd', function () {
+    if (!val('sName')) return alert('Geli magaca alaabta');
+    prods.push({name:val('sName'), sku:val('sSku'), cat:val('sCat'), qty:num('sQty'), price:num('sPrice'), min:num('sMin')});
+    save(K.prod, prods); ['sName','sSku','sCat','sQty','sPrice'].forEach(function (i) { g(i).value = ''; }); refresh();
+  });
+  g('sSearch').addEventListener('input', renderStock);
+  g('sBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.i;
+    if (b.dataset.s === '+') prods[i].qty++;
+    if (b.dataset.s === '-') prods[i].qty = Math.max(0, prods[i].qty - 1);
+    if (b.dataset.s === 'x' && confirm('Tirtir alaabtan?')) prods.splice(i, 1);
+    save(K.prod, prods); refresh();
+  });
+
+  /* ---------- CUSTOMERS ---------- */
+  function renderCus() {
+    g('cusList').innerHTML = cuss.map(function (c) { return '<option value="' + esc(c.name) + '">'; }).join('');
+    g('cBody').innerHTML = cuss.length ? cuss.map(function (c, i) {
+      var n = invs.filter(function (x) { return x.cus === c.name; }).length;
+      return '<tr><td>' + esc(c.name) + '</td><td>' + esc(c.phone) + '</td><td>' + esc(c.email) + '</td><td>' + n + '</td><td><button class="pm-btn sm del" data-i="' + i + '">Tirtir</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="pm-empty">Macmiil ma jiro.</td></tr>';
+  }
+  on('cAdd', function () {
+    if (!val('cName')) return alert('Geli magaca macmiilka');
+    cuss.push({name:val('cName'), phone:val('cPhone'), email:val('cEmail')}); save(K.cus, cuss);
+    ['cName','cPhone','cEmail'].forEach(function (i) { g(i).value = ''; }); refresh();
+  });
+  g('cBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !confirm('Tirtir macmiilkan?')) return;
+    cuss.splice(+b.dataset.i, 1); save(K.cus, cuss); refresh();
+  });
+
+  /* ---------- INVOICES ---------- */
+  function renderInv() {
+    g('iBody').innerHTML = invs.length ? invs.map(function (x, i) {
+      return '<tr><td>INV-' + String(x.no).padStart(4, '0') + '</td><td>' + esc(x.cus) + '</td><td>' + esc(x.item) + '</td><td>' + x.qty + '</td><td>' + x.gst + '%</td><td>' + money(invTotal(x)) + '</td><td class="' + (x.paid ? 'pm-ok' : 'pm-low') + '">' + (x.paid ? 'La bixiyay' : 'Sugaya') + '</td><td>' +
+        '<button class="pm-btn sm alt" data-a="pay" data-i="' + i + '">' + (x.paid ? 'Dib u fur' : 'Bixi') + '</button> <button class="pm-btn sm alt" data-a="print" data-i="' + i + '">Print</button> <button class="pm-btn sm del" data-a="del" data-i="' + i + '">Tirtir</button></td></tr>';
+    }).join('') : '<tr><td colspan="8" class="pm-empty">Invoice ma jiro.</td></tr>';
+  }
+  on('iAdd', function () {
+    if (!val('iCus') || !val('iItem')) return alert('Geli macmiilka iyo alaabta');
+    var qty = num('iQty') || 1;
+    var inv = {no:(invs.length ? Math.max.apply(null, invs.map(function (z) { return z.no; })) : 0) + 1, cus:val('iCus'), item:val('iItem'), qty:qty, price:num('iPrice'), gst:num('iGst'), paid:false, date:new Date().toISOString().slice(0, 10)};
+    var p = prods.filter(function (z) { return z.name.toLowerCase() === inv.item.toLowerCase(); })[0];
+    if (p) { if (p.qty < qty && !confirm('Stock-ga kuma filna (' + p.qty + '). Sii wad?')) return; p.qty = Math.max(0, p.qty - qty); save(K.prod, prods); }
+    invs.push(inv); save(K.inv, invs); g('iItem').value = ''; g('iPrice').value = ''; refresh();
+  });
+  g('iBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.i, x = invs[i];
+    if (b.dataset.a === 'pay') x.paid = !x.paid;
+    if (b.dataset.a === 'del') { if (!confirm('Tirtir invoice-kan?')) return; invs.splice(i, 1); }
+    if (b.dataset.a === 'print') {
+      var co = load(K.co, {}), w = window.open('', '_blank');
+      w.document.write('<h2>' + esc(co.name || 'Prime Inventory System') + '</h2><p>' + esc(co.addr || '') + ' ' + esc(co.phone || '') + '<br>GST ID: ' + esc(co.tax || '-') + '</p><h3>INV-' + String(x.no).padStart(4, '0') + ' (' + esc(x.date) + ')</h3><p>Macmiil: ' + esc(x.cus) + '</p><p>' + esc(x.item) + ' x ' + x.qty + ' @ ' + money(x.price) + '<br>GST ' + x.gst + '%</p><h3>Wadar: ' + money(invTotal(x)) + '</h3>');
+      w.document.close(); w.print(); return;
+    }
+    save(K.inv, invs); refresh();
+  });
+
+  /* ---------- ACCOUNTING ---------- */
+  function totals() {
+    var inc = invs.filter(function (x) { return x.paid; }).reduce(function (s, x) { return s + invTotal(x); }, 0);
+    var pend = invs.filter(function (x) { return !x.paid; }).reduce(function (s, x) { return s + invTotal(x); }, 0);
+    var ex = exps.reduce(function (s, x) { return s + x.amt; }, 0);
+    return {inc:inc, pend:pend, ex:ex, net:inc - ex};
+  }
+  function renderAcc() {
+    var t = totals();
+    g('aKpis').innerHTML = kpi('revenue', 'fa-dollar-sign', money(t.inc), 'Dakhli (la bixiyay)') + kpi('invoices', 'fa-clock', money(t.pend), 'Sugaya') + kpi('orders', 'fa-receipt', money(t.ex), 'Kharash') + kpi('stock', 'fa-chart-line', money(t.net), 'Faa\'iido saafi ah');
+    g('eBody').innerHTML = exps.length ? exps.map(function (x, i) { return '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.desc) + '</td><td>' + money(x.amt) + '</td><td><button class="pm-btn sm del" data-i="' + i + '">Tirtir</button></td></tr>'; }).join('') : '<tr><td colspan="4" class="pm-empty">Kharash ma jiro.</td></tr>';
+  }
+  on('eAdd', function () {
+    if (!val('eDesc') || !num('eAmt')) return alert('Geli sharaxaad iyo qaddar');
+    exps.push({desc:val('eDesc'), amt:num('eAmt'), date:new Date().toISOString().slice(0, 10)}); save(K.exp, exps); g('eDesc').value = ''; g('eAmt').value = ''; refresh();
+  });
+  g('eBody').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; exps.splice(+b.dataset.i, 1); save(K.exp, exps); refresh(); });
+
+  /* ---------- REPORTS ---------- */
+  function renderRep() {
+    var t = totals(), val_ = prods.reduce(function (s, p) { return s + p.qty * p.price; }, 0), low = prods.filter(function (p) { return p.qty <= p.min; }).length;
+    g('rKpis').innerHTML = kpi('stock', 'fa-boxes', prods.length, 'Alaab') + kpi('revenue', 'fa-warehouse', money(val_), 'Qiimaha stock-ga') + kpi('orders', 'fa-triangle-exclamation', low, 'Stock yar') + kpi('invoices', 'fa-file-invoice', invs.length, 'Invoices') + kpi('revenue', 'fa-dollar-sign', money(t.inc), 'Dakhli') + kpi('stock', 'fa-users', cuss.length, 'Macmiil');
+  }
+  on('rStock', function () { download('stock.csv', csv([['name','sku','category','qty','price','min']].concat(prods.map(function (p) { return [p.name, p.sku, p.cat, p.qty, p.price, p.min]; })))); });
+  on('rInv', function () { download('invoices.csv', csv([['no','date','customer','item','qty','price','gst','total','paid']].concat(invs.map(function (x) { return [x.no, x.date, x.cus, x.item, x.qty, x.price, x.gst, invTotal(x).toFixed(2), x.paid]; })))); });
+  on('rCus', function () { download('customers.csv', csv([['name','phone','email']].concat(cuss.map(function (c) { return [c.name, c.phone, c.email]; })))); });
+
+  /* ---------- MIGRATION ---------- */
+  var pending = [];
+  function parseCsv(text) {
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.join('')) rows.push(row); row = []; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+  on('mTpl', function () { download('template.csv', 'name,sku,category,qty,price,min\r\nParacetamol,PA-001,Pharmacy,100,2.5,10\r\n'); });
+  g('mFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function () {
+      var rows = parseCsv(String(r.result)), h = rows.shift().map(function (x) { return x.trim().toLowerCase(); });
+      pending = rows.map(function (c) { var o = {}; h.forEach(function (k, i) { o[k] = (c[i] || '').trim(); }); return {name:o.name, sku:o.sku || '', cat:o.category || o.cat || '', qty:parseFloat(o.qty) || 0, price:parseFloat(o.price) || 0, min:parseFloat(o.min) || 5}; }).filter(function (p) { return p.name; });
+      g('mInfo').textContent = pending.length + ' alaab ayaa diyaar ah.';
+      g('mBody').innerHTML = pending.slice(0, 10).map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.sku) + '</td><td>' + esc(p.cat) + '</td><td>' + p.qty + '</td><td>' + p.price + '</td></tr>'; }).join('');
+      g('mImport').disabled = !pending.length;
+    };
+    r.readAsText(f);
+  });
+  on('mImport', function () {
+    prods = prods.concat(pending); save(K.prod, prods); g('mInfo').textContent = pending.length + ' alaab waa la soo geliyay.'; pending = []; g('mBody').innerHTML = ''; g('mImport').disabled = true; g('mFile').value = ''; refresh();
+  });
+
+  /* ---------- AI ---------- */
+  function say(t, me) { var d = document.createElement('div'); d.className = 'pm-msg ' + (me ? 'me' : 'bot'); d.textContent = t; g('aiChat').appendChild(d); g('aiChat').scrollTop = 1e9; }
+  function localAnswer(q) {
+    q = q.toLowerCase(); var t = totals();
+    var low = prods.filter(function (p) { return p.qty <= p.min; });
+    if (/yar|low|dhamaad/.test(q)) return low.length ? 'Stock-yar: ' + low.map(function (p) { return p.name + ' (' + p.qty + ')'; }).join(', ') : 'Alaab stock-yar ah ma jirto.';
+    if (/stock|alaab|qiime/.test(q)) return 'Alaab: ' + prods.length + ', qiimaha stock-ga: ' + money(prods.reduce(function (s, p) { return s + p.qty * p.price; }, 0));
+    if (/dakhli|revenue|iib|faa/.test(q)) return 'Dakhli: ' + money(t.inc) + ', kharash: ' + money(t.ex) + ', faa\'iido: ' + money(t.net);
+    if (/macmiil|customer/.test(q)) return 'Macmiil: ' + cuss.length;
+    if (/invoice/.test(q)) return 'Invoices: ' + invs.length + ' (sugaya: ' + invs.filter(function (x) { return !x.paid; }).length + ')';
+    return 'Ma fahmin. Isku day: "stock-yar", "dakhli", "macmiil", "invoice".';
+  }
+  function ask() {
+    var q = val('aiInput'); if (!q) return; g('aiInput').value = ''; say(q, true);
+    var tok = localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt') || '';
+    var ctl = new AbortController(); setTimeout(function () { ctl.abort(); }, 8000);
+    fetch(AI_ENDPOINT, {method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + tok}, body:JSON.stringify({message:q})})
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { say(d.reply || d.response || d.message || localAnswer(q)); })
+      .catch(function () { say(localAnswer(q)); });
+  }
+  on('aiSend', ask); g('aiInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+
+  /* ---------- COMPANY / INDIVIDUAL ---------- */
+  function bindProfile(key, map, btn, msg) {
+    var d = load(key, {}); Object.keys(map).forEach(function (k) { g(map[k]).value = d[k] || ''; });
+    on(btn, function () { var o = {}; Object.keys(map).forEach(function (k) { o[k] = val(map[k]); }); save(key, o); g(msg).textContent = 'La kaydiyay \u2713'; setTimeout(function () { g(msg).textContent = ''; }, 2000); });
+  }
+  bindProfile(K.co, {name:'coName', tax:'coTax', phone:'coPhone', email:'coEmail', addr:'coAddr'}, 'coSave', 'coMsg');
+  bindProfile(K.me, {name:'meName', phone:'mePhone', email:'meEmail', city:'meCity'}, 'meSave', 'meMsg');
+
+  function refresh() { renderStock(); renderCus(); renderInv(); renderAcc(); renderRep(); }
+  window.addEventListener('hashchange', refresh);
+  refresh();
+})();
+</script>
+<script>
+/* PRIME-API-SYNC */
+(function () {
+  var CFG = {
+    prime_products:  { url: '/api/products', pull: true },
+    prime_customers: { url: '/api/customer', pull: true },
+  };
+  var queue = Promise.resolve();
+
+  function token() { return localStorage.getItem('token') || ''; }
+  function headers() {
+    var h = { 'Content-Type': 'application/json' };
+    if (token()) h['Authorization'] = 'Bearer ' + token();
+    return h;
+  }
+  function api(method, url, body) {
+    return fetch(url, { method: method, headers: headers(), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json().catch(function () { return {}; });
+      });
+  }
+  function listOf(d) {
+    if (Array.isArray(d)) return d;
+    if (!d) return null;
+    var ks = ['products', 'customers', 'sales', 'data', 'items', 'rows', 'results'];
+    for (var i = 0; i < ks.length; i++) if (Array.isArray(d[ks[i]])) return d[ks[i]];
+    return null;
+  }
+  function idOf(d) {
+    if (!d) return null;
+    var c = [d.id, d.lastID, d.insertId, d.data && d.data.id, d.product && d.product.id, d.customer && d.customer.id, d.sale && d.sale.id];
+    for (var i = 0; i < c.length; i++) if (c[i] != null) return c[i];
+    return null;
+  }
+  function pick() {
+    for (var i = 0; i < arguments.length; i++) if (arguments[i] != null && arguments[i] !== '') return arguments[i];
+    return '';
+  }
+  function num(v, d) { var n = parseFloat(v); return isNaN(n) ? d : n; }
+
+  function toServer(key, x) {
+    if (key === 'prime_products') {
+      return { name: x.name, sku: x.sku, category: x.cat, quantity: x.qty, qty: x.qty, stock: x.qty,
+               price: x.price, min_stock: x.min, min_quantity: x.min, reorder_level: x.min };
+    }
+    if (key === 'prime_customers') return { name: x.name, phone: x.phone, email: x.email };
+    var total = x.qty * x.price * (1 + x.gst / 100);
+    return { customer_name: x.cus, customer: x.cus, product_name: x.item, item: x.item,
+             quantity: x.qty, qty: x.qty, price: x.price, unit_price: x.price, gst: x.gst, tax: x.gst,
+             total: total, total_amount: total, paid: x.paid, status: x.paid ? 'paid' : 'pending',
+             date: x.date, invoice_no: x.no };
+  }
+  function fromServer(key, s) {
+    if (key === 'prime_products') {
+      return { _id: s.id, name: s.name || '', sku: s.sku || '', cat: pick(s.category, s.cat),
+               qty: num(pick(s.quantity, s.qty, s.stock), 0), price: num(s.price, 0),
+               min: num(pick(s.min_stock, s.min_quantity, s.reorder_level, s.min), 5) };
+    }
+    return { _id: s.id, name: s.name || '', phone: s.phone || '', email: s.email || '' };
+  }
+  function sig(key, arr) {
+    return arr.map(function (x) { return x._id + '|' + JSON.stringify(toServer(key, x)); }).join('~');
+  }
+
+  function loadSnap(key) { try { return JSON.parse(localStorage.getItem('prime_snap_' + key)) || {}; } catch (e) { return {}; } }
+  function saveSnap(key, s) { localStorage.setItem('prime_snap_' + key, JSON.stringify(s)); }
+
+  function doPush(key, arr) {
+    if (!token()) return Promise.resolve();
+    var url = CFG[key].url, snap = loadSnap(key), keep = {};
+    var chain = Promise.resolve();
+    arr.forEach(function (x) {
+      chain = chain.then(function () {
+        var body = toServer(key, x), json = JSON.stringify(body);
+        if (x._id == null) {
+          return api('POST', url, body).then(function (r) {
+            var id = idOf(r);
+            if (id != null) { x._id = id; snap[id] = json; keep[id] = 1; }
+          }).catch(function () {});
+        }
+        keep[x._id] = 1;
+        if (snap[x._id] !== json) {
+          return api('PUT', url + '/' + x._id, body).then(function () { snap[x._id] = json; }).catch(function () {});
+        }
+      });
+    });
+    Object.keys(snap).forEach(function (id) {
+      if (!keep[id]) {
+        chain = chain.then(function () {
+          return api('DELETE', url + '/' + id).then(function () { delete snap[id]; }).catch(function () {});
+        });
+      }
+    });
+    return chain.then(function () {
+      saveSnap(key, snap);
+      localStorage.setItem(key, JSON.stringify(arr));
+    });
+  }
+
+  function push(key, arr) {
+    if (!CFG[key]) return;
+    queue = queue.then(function () { return doPush(key, arr); }).catch(function () {});
+  }
+
+  function pull() {
+    if (!token()) return;
+    var reload = false;
+    var jobs = Object.keys(CFG).filter(function (k) { return CFG[k].pull; }).map(function (key) {
+      return api('GET', CFG[key].url).then(function (d) {
+        var list = listOf(d);
+        if (!list) return;
+        var local = []; try { local = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+        if (!list.length) {
+          if (local.length) {
+            local.forEach(function (x) { delete x._id; });
+            saveSnap(key, {});
+            push(key, local);
+          }
+          return;
+        }
+        var mapped = list.map(function (s) { return fromServer(key, s); });
+        if (sig(key, mapped) !== sig(key, local)) {
+          var snap = {};
+          mapped.forEach(function (x) { snap[x._id] = JSON.stringify(toServer(key, x)); });
+          saveSnap(key, snap);
+          localStorage.setItem(key, JSON.stringify(mapped));
+          reload = true;
+        }
+      }).catch(function () {});
+    });
+    Promise.all(jobs).then(function () {
+      if (reload) location.reload();
+    });
+  }
+
+  window.PrimeSync = { push: push, pull: pull };
+  window.addEventListener('storage', function (e) { if (e.key === 'token' && e.newValue) pull(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pull); else pull();
+})();
+</script>
 </body>
 </html>

@@ -1,11 +1,19 @@
 ﻿const crypto = require('crypto');
 function formatPhoneInternational(phone, countryCode = '252') {
-    let cleaned = phone.replace(/\D/g, '');
+    if (phone === undefined || phone === null) return '';
+    const digits = String(phone).replace(/\D/g, '');
+    if (!digits) return '';
+
+    let cleaned = digits;
     if (cleaned.startsWith('0')) cleaned = cleaned.substring(1);
-    if (!cleaned.startsWith(countryCode)) cleaned = countryCode + cleaned;
+    const countryPrefix = String(countryCode).replace(/\D/g, '');
+    if (countryPrefix && !cleaned.startsWith(countryPrefix)) cleaned = countryPrefix + cleaned;
     return '+' + cleaned;
 }
-function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function validateEmail(email) {
+    if (typeof email !== 'string') return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
 function generateToken(length = 32) { return crypto.randomBytes(length).toString('hex'); }
 function generateInvoiceNumber() {
     const d = new Date();
